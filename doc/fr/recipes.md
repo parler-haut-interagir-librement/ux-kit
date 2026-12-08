@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8cb2d8263a03727293fa5dc01cfa01298bc22cb1e5250dedbf35323c7d754a97 -->
+<!-- phil-dev source-sha256=9994d50017b924000a6dfc571e1eb4149f00211ab5823530fc72723716383ea3 -->
 # Recettes
 
 Chaque recette a son propre README, avec des exemples, dans son dossier ; cette page rassemble leurs props. Chaque
@@ -175,8 +175,10 @@ absente.
 `logo@2x.avif`, `logo.webp`, `logo.png`…, et donne le `src`, le `srcset`, les `sources`, le `width` et le `height`
 d'une `Picture` ; ses options sont `densities`, `widths`, `formats` et `fallbacks`. `image_filters('uploads/hall.jpg',
 ['hall_480', 'hall_960'])` donne les mêmes props à partir des jeux de filtres de LiipImagine, quand il est installé,
-chaque jeu un candidat de sa largeur, ceux d'AVIF et de WebP les sources. `picture_props(objet)` les demande au premier
-service qui implémente `PicturePropsProvider` et prend l'objet en charge, et ne garde que celles qui décrivent l'image.
+chaque jeu un candidat de sa largeur, ceux d'AVIF et de WebP les sources. `ux_image_props('uploads/hall.jpg', {width:
+960, height: 640})` les donne à partir du moteur de Symfony UX Image, son fournisseur, ses préréglages, sa qualité et
+ses formats, sans l'attribut `style` de ses propres composants. `picture_props(objet)` les demande au premier service
+qui implémente `PicturePropsProvider` et prend l'objet en charge, et ne garde que celles qui décrivent l'image.
 
 `structured` décrit l'image comme un `ImageObject` de schema.org par `phil/structured-data`, quand il est installé :
 son adresse absolue, sa taille, sa légende, son crédit, l'adresse de sa licence et sa création, dans le graphe de la
@@ -1156,6 +1158,14 @@ Composants : `<twig:Field>`, `<twig:Field:Content>`, `<twig:Field:Description>`,
 |---|---|---|
 | `orientation` | `'vertical'` | `vertical`, `horizontal`, ou `responsive`, horizontal sur un conteneur de 40rem ou plus |
 | `invalid` | `false` | Si le champ contient une valeur invalide : il prend `isDanger` et `data-invalid` |
+| `for` | `null` | L'identifiant du contrôle, qui lui relie les parties |
+| `described` | `false` | Si un `Field:Description` suit, que le contrôle nomme alors |
+
+Avec `for`, un `Field:Label` pointe vers le contrôle, un `Field:Description` et un `Field:Error` prennent les
+identifiants `<for>-description` et `<for>-error`, et un `Input`, un `Textarea`, un `NativeSelect`, un `Checkbox` ou un
+`Switch` à l'intérieur prend l'identifiant, `aria-describedby` nommant la description quand `described` est vrai et
+l'erreur tant que `invalid`, et `aria-invalid="true"` tant que `invalid` (WCAG 1.3.1, 3.3.1). Ce que l'application y
+écrit l'emporte. Un champ relie un contrôle ; un champ dans un autre ne relie rien de celui qui l'entoure.
 
 `<twig:Field:Error>` : une alerte active, écrite seulement quand il y a une erreur : un paragraphe pour une, une liste
 pour plusieurs, son bloc à la place de `errors`.
@@ -1169,6 +1179,22 @@ pour plusieurs, son bloc à la place de `errors`.
 | Prop | Par défaut | |
 |---|---|---|
 | `variant` | `'legend'` | `legend`, ou `label` pour la taille d'un libellé |
+
+## ErrorSummary
+
+Les erreurs d'un formulaire réunies au-dessus de lui, chacune un lien vers son contrôle, écrites seulement quand il y en
+a une ; son bloc est un texte entre le titre et la liste. Il prend le focus une fois affiché, et son alerte est
+annoncée. Un lien met le focus sur son contrôle et fait défiler jusqu'à la légende de son ensemble, sinon son libellé.
+
+Composant : `<twig:ErrorSummary>`. Contrôleur : `error-summary`.
+
+| Prop | Par défaut | |
+|---|---|---|
+| `title` | | Le titre, comme « Il y a un problème » |
+| `errors` | `{}` | Les messages, un ou une liste, par identifiant du contrôle ; pour un groupe de boutons radio, le premier |
+| `id` | `'error-summary'` | L'identifiant du résumé ; celui de son titre est `<id>-title` |
+| `level` | `2` | Le niveau du titre, de 2 à 6 |
+| `focus` | `true` | Si le résumé prend le focus une fois affiché |
 
 ## Item
 
@@ -1448,7 +1474,7 @@ sauf un décor sobre. La fermeture et les œufs trouvés sont retenus dans le st
 
 | Fonction Twig | |
 |---|---|
-| `seasonal_decor(at)` | La fête où tombe un moment, maintenant sans argument, une date ou un texte lu dans le fuseau horaire de `phil_ux_kit.seasonal.time_zone` : ses `key`, `title`, `decor`, `sober`, `start` et `id`, la clé et le premier jour ; une fête sobre d'abord, puis la première de la liste ; null un jour sans fête, ou tant que `phil_ux_kit.seasonal.enabled` est false, ce qu'il est par défaut |
+| `seasonal_decor(at)` | La fête où tombe un moment, l'heure du service `clock` sans argument (`Clock::get()` de Symfony sans ce service), une date ou un texte lu dans le fuseau horaire de `phil_ux_kit.seasonal.time_zone` : ses `key`, `title`, `decor`, `sober`, `start` et `id`, la clé et le premier jour ; une fête sobre d'abord, puis la première de la liste ; null un jour sans fête, ou tant que `phil_ux_kit.seasonal.enabled` est false, ce qu'il est par défaut |
 
 ## Podium
 

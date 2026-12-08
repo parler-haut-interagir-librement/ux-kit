@@ -1,8 +1,42 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/ux-kit` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.8.0-alpha - 2026-12-08
+
+### Added
+
+- `Field` ties its parts to its control with `for`: `Field:Label` points at it, `Field:Description` and `Field:Error`
+  take the identifiers `<for>-description` and `<for>-error`, and an `Input`, a `Textarea`, a `NativeSelect`, a
+  `Checkbox` or a `Switch` inside takes the identifier, `aria-describedby` naming the description when `described` is
+  set and the error while `invalid`, and `aria-invalid` (WCAG 1.3.1, 3.3.1). What the application writes wins.
+- The `ErrorSummary` recipe: the errors of a form gathered above it, each a link to its control, focused once shown;
+  its `error-summary` controller focuses the control of a link and scrolls the legend of its set, or else its label,
+  into view.
+- `ux_image_props(src, options)` in Twig: the `src`, `srcset`, `sizes`, `sources`, `width`, `height`, `layout` and `fit`
+  of the `Image`, `Picture` and `Hero` recipes from the engine of `symfony/ux-image` 3.8, experimental: its provider,
+  its presets, its quality, its formats and its widths, a source of each type for a `Picture`, a pinned `format` for an
+  `Image`, and `priority` for the main image of a page, loaded at once and preloaded. The recipes keep their markup made
+  of classes, without the `style` attribute that Symfony's components write and a strict `Content-Security-Policy`
+  drops. The width and the height are required, given or set by a preset; the function says when Symfony UX Image is
+  missing. `UxImageProps` gives the same props in PHP.
+
+### Changed
+
+- The development requirements include `symfony/ux-image` 3.8, which is suggested.
+- Requires `phil/url` 0.1.6-alpha, released beside this version; earlier versions are no longer accepted.
+- `seasonal_decor()` without a moment reads the `clock` service, no longer the system's time: `Festivities` takes a
+  PSR-20 clock last, optional, Symfony's `Clock::get()` without one. `psr/clock` and `symfony/clock` are required.
+
+### Fixed
+
+- An all-day `Timeline:Item` writes the day of its date in the timezone of that date, not converted to the timezone
+  of Twig: `2026-03-01` stayed the 1st of March in `datetime` and in its text, where a Twig timezone east of the one
+  of PHP showed the 28th of February.
 
 ## 0.7.1-alpha - 2026-11-26
 
