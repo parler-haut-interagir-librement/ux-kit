@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a9ad0cd55a133e61f4ef236d4eee75b87853e192d4c0ffbf37ce5d2138c2ae9d -->
+<!-- phil-dev source-sha256=65c9ee0791dd0e5c951e0c3554d3fc14583976cb445e091014dbdf1900f49c7d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,23 @@ Tous les changements notables de `phil/ux-kit` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.9.0-alpha - 2026-12-11
 
-La prochaine version est la 0.8.0-alpha.
+### Sécurité
+
+- Exige Symfony UX 3.9 (`symfony/ux-image`, `symfony/ux-twig-component`), pour son durcissement des requêtes auxquelles
+  les composants répondent ; les versions antérieures ne sont plus acceptées.
+
+### Ajouté
+
+- La recette `SkipLink` : un lien qui passe les blocs répétés sur chaque page, vers `#main` par défaut, premier du corps
+  et caché jusqu'à ce que le clavier l'atteigne, avec la classe `isSkipLink` de phil-ux (WCAG 2.4.1).
+- Chaque diapositive d'un `Carousel` est nommée par sa position, « 2 of 5 » (WAI-ARIA Authoring Practices, carrousel) :
+  `slideLabel` sur `Carousel` porte le modèle, `{index}` et `{count}` remplacés ; un `Carousel:Item` qui a `index` et
+  `count` est nommé par le modèle, les autres par le contrôleur `carousel` une fois connecté ; `label` sur l'élément, ou
+  un `aria-label` écrit par l'application, l'emporte.
+
+## 0.8.0-alpha - 2026-12-08
 
 ### Ajouté
 
